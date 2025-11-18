@@ -1,0 +1,69 @@
+/* ========================================================== */
+/* 1. Importação de Fonte
+/* ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ========================================================== */
+/* 2. Variáveis Globais e Tema (Padrão: Light)
+/* ========================================================== */
+:root {
+  /* --- Cores Semânticas (Padrão: Light Theme) --- */
+  --cor-fundo: #E5F4F9;
+  --cor-fundo-grafico: #FFFFFF;
+  --cor-fundo-header: #FFFFFF;
+  --cor-borda: #DDEEF6; /* CORRIGIDO: Removido espaço de "#DDEE F6" */
+  --cor-texto: #282c34;
+
+  /* --- Cores Globais (Não mudam com o tema) --- */
+  --cor-fundo-botao-primario: #007bff;
+  --cor-texto-botao-primario: #ffffff;
+  --cor-primaria-hover: #0056b3;
+
+  /* --- Fontes --- */
+  --font-principal: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans',
+    'Helvetica Neue', sans-serif;
+  --font-codigo: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* ========================================================== */
+/* 3. Dark Theme (Sobrescreve as variáveis)
+/* ========================================================== */
+[data-theme='dark'] {
+  --cor-fundo: #282c34;
+  --cor-fundo-grafico: #20232a;
+  --cor-fundo-header: #20232a;
+  --cor-borda: #3a3f4a;
+  --cor-texto: #E5F4F9;
+}
+
+/* ========================================================== */
+/* 4. Estilos Globais e Resets
+/* ========================================================== */
+
+/* Reset de Box Sizing (Melhor Prática) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-principal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Aplica as cores do tema */
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  background-attachment: fixed; /* Mantido conforme original */
+
+  /* Transição suave ao trocar de tema */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+code {
+  font-family: var(--font-codigo);
+}

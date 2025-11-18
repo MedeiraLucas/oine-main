@@ -1,0 +1,108 @@
+/* ========================================================== */
+/* 1. Layout Principal (App)
+/* ========================================================== */
+.App {
+  /* Layout Flex (para manter o footer no final) */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  /* Visual */
+  background-color: var(--cor-fundo);
+  text-align: center;
+
+  /* Comportamento */
+  /* Impede a rolagem horizontal (ex: para animações "meia lua") */
+  overflow-x: hidden;
+
+  /* Transição de Tema */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ========================================================== */
+/* 2. Header
+/* ========================================================== */
+.header-text {
+  /* Posicionamento (necessário para o botão de tema) */
+  position: relative;
+  z-index: 10;
+
+  /* Layout */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Box Model */
+  margin: 0;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  /* Tipografia */
+  color: var(--cor-texto);
+  font-size: 2.5em;
+  font-weight: bold;
+
+  /* Visual */
+  background-color: var(--cor-fundo-header);
+
+  /* Transição de Tema */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ========================================================== */
+/* 3. Botão de Tema (Dentro do Header)
+/* ========================================================== */
+.theme-toggle-button {
+  /* Posicionamento (centralizado verticalmente no header) */
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+
+  /* Box Model */
+  padding: 10px 16px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+  /* Tipografia */
+  color: var(--cor-texto);
+  font-size: 14px;
+  font-weight: 500;
+
+  /* Visual */
+  background-color: var(--cor-fundo-grafico);
+
+  /* Comportamento */
+  cursor: pointer;
+
+  /* Transição */
+  transition: all 0.3s ease;
+}
+
+.theme-toggle-button:hover {
+  opacity: 0.8;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* ========================================================== */
+/* 4. Footer
+/* ========================================================== */
+.footer {
+  /* Layout (empurra o footer para o final da página) */
+  margin-top: auto;
+
+  /* Box Model */
+  padding: 30px 20px;
+
+  /* Tipografia */
+  color: var(--cor-texto);
+  font-size: 12px;
+  text-align: center;
+
+  /* Visual */
+  opacity: 0.7;
+
+  /* Transição de Tema */
+  transition: color 0.3s ease;
+}

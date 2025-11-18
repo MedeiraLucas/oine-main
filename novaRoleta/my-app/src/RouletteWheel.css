@@ -1,0 +1,274 @@
+/* ========================================================== */
+/* === RouletteWheel.css (COMPLETO E CORRIGIDO) ============= */
+/* ========================================================== */
+
+/* ==========================================================
+ * === LAYOUT 2x2 (Dashboard) ===============================
+ * ========================================================== */
+
+.main-layout-container {
+  display: flex;
+  flex-direction: row; 
+  flex-wrap: wrap;      
+  padding: 20px;
+  gap: 20px;
+  align-items: flex-start;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* ==========================================================
+ * === ESTILO DE CARD "SOFT UI" (Baseado na Imagem) =========
+ * ========================================================== */
+.card {
+  background: var(--cor-fundo-grafico);
+  border-radius: 16px; 
+  padding: 25px;
+  border: 1px solid var(--cor-borda);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.3s, box-shadow 0.3s, border-color 0.3s;
+  text-align: left;
+  
+  flex-grow: 1; 
+  flex-shrink: 1; 
+}
+[data-theme="light"] .card {
+  box-shadow: 0 4px 15px #c3dbe3; 
+}
+
+/* Card de Aposta */
+.betting-panel-container {
+  flex-basis: 400px; 
+  min-width: 320px;
+}
+
+/* Card da Roleta */
+.main-content-card {
+  flex-basis: 400px; 
+  min-width: 350px;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  padding: 15px; 
+  position: relative; /* Para ancorar o indicador */
+}
+
+/* Card de Regras */
+.game-rules-card {
+  flex-basis: 400px; 
+  min-width: 320px;
+}
+
+/* Card do Gráfico (vai crescer mais) */
+.chart-container {
+  flex-basis: 600px; 
+  flex-grow: 2; 
+  min-height: 400px; 
+  position: relative; 
+}
+
+/* ==========================================================
+ * === GRID DE APOSTAS (Estilo da Imagem) ===================
+ * ========================================================== */
+
+.betting-panel h2 {
+  font-size: 1.8em; margin-top: 0; margin-bottom: 20px;
+  color: var(--cor-texto); font-weight: 600; 
+}
+.betting-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px; margin-bottom: 8px;
+}
+.betting-grid.thirds { grid-template-columns: 1fr 1fr 1fr; }
+
+.bet-button {
+  padding: 12px 5px; font-size: 0.9em; font-weight: 500;
+  color: var(--cor-texto);
+  opacity: 0.8;
+  background-color: transparent;
+  border: 1px solid var(--cor-borda); 
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.bet-button:hover:not(:disabled) {
+  opacity: 1;
+  border-color: #aaa;
+}
+
+.bet-button.active {
+  opacity: 1;
+  color: var(--cor-primaria-hover);
+  border-color: var(--cor-primaria-hover);
+  background-color: rgba(0, 123, 255, 0.05);
+  font-weight: 600;
+}
+.bet-button.red.active {
+  color: #c0392b; border-color: #c0392b;
+  background-color: rgba(192, 57, 43, 0.05);
+}
+.bet-button.black.active {
+  color: #34495e; border-color: #34495e;
+  background-color: rgba(52, 73, 94, 0.05);
+}
+
+
+.betting-individual { margin-top: 15px; }
+.betting-individual input { 
+  border: 1px solid var(--cor-borda);
+}
+.betting-individual input.active {
+  border: 1px solid var(--cor-primaria-hover);
+  box-shadow: 0 0 0 3px rgba(0,123,255,0.25);
+}
+
+.bet-separator {
+  border: none; height: 1px;
+  background-color: var(--cor-borda);
+  opacity: 0.3; margin: 20px 0;
+}
+
+/* ==========================================================
+ * === SEÇÃO DE VALOR E BOTÕES DE AÇÃO ======================
+ * ========================================================== */
+
+.betting-panel input {
+  width: 93%; margin: 8px 0; padding: 12px 10px;
+  background-color: var(--cor-fundo); 
+  color: var(--cor-texto); border: 1px solid var(--cor-borda);
+  border-radius: 8px; font-size: 16px;
+  font-family: 'Poppins', sans-serif; transition: all 0.3s;
+}
+[data-theme="dark"] .betting-panel input {
+  background-color: var(--cor-fundo-grafico);
+}
+
+.betting-panel input:focus {
+  outline: none; border-color: var(--cor-primaria-hover);
+  box-shadow: 0 0 0 3px rgba(0,123,255,0.25);
+}
+
+.bet-amount-section { display: flex; flex-direction: column; }
+.bet-amount-section label {
+  font-weight: 500; font-size: 0.9em;
+  opacity: 0.8; margin-bottom: -5px;
+}
+.action-button {
+  width: 100%; margin-top: 10px; padding: 12px 20px;
+  border: none; border-radius: 8px;
+  font-size: 16px; font-weight: bold;
+  cursor: pointer; transition: all 0.2s ease-in-out;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.place-bet-button {
+  background-color: #EBF5FB;
+  color: #007bff;
+  border: 1px solid #EBF5FB;
+}
+[data-theme="dark"] .place-bet-button {
+  background-color: var(--cor-fundo-grafico);
+  color: var(--cor-texto); border: 1px solid var(--cor-borda);
+}
+.place-bet-button:hover:not(:disabled) { 
+  background-color: #d6eaf8;
+}
+[data-theme="dark"] .place-bet-button:hover:not(:disabled) { 
+  opacity: 0.8;
+}
+
+.simulate-button {
+  background-color: var(--cor-fundo-botao-primario);
+  color: var(--cor-texto-botao-primario);
+}
+.simulate-button:hover:not(:disabled) { background-color: var(--cor-primaria-hover); }
+
+/* ==========================================================
+ * === ROLETA PEQUENA E INDICADOR NO TOPO ===================
+ * ========================================================== */
+.roulette-svg-wrapper {
+  position: relative;
+  width: 350px; 
+  height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.svg-roulette {
+  width: 100%;
+  height: 100%;
+  transition: transform 3s cubic-bezier(0.33, 1, 0.68, 1);
+  /* Sombra 3D */
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+}
+
+/* INDICADOR NO TOPO */
+.indicator-arrow {
+  position: absolute;
+  top: -10px; /* Acima do card da roleta */
+  left: 50%;
+  transform: translateX(-50%);
+  
+  width: 0;
+  height: 0;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  /* Corrigido para preto, como no seu exemplo */
+  border-top: 25px solid #333; 
+  
+  [data-theme="dark"] & {
+    border-top-color: #f1f1f1;
+  }
+  
+  z-index: 10;
+  transition: border-color 0.3s;
+  
+  /* Sombra para dar pop */
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
+}
+
+
+/* ==========================================================
+ * === INFORMAÇÕES (Saldo e Resultado) ======================
+ * ========================================================== */
+.balance-info {
+  margin-top: 25px; font-size: 22px; font-weight: 600; 
+  text-align: left; border-top: 1px solid var(--cor-borda); 
+  padding-top: 20px; transition: border-color 0.3s;
+}
+.result {
+  margin-top: 15px; font-size: 18px;
+  text-align: left; min-height: 1.2em; 
+}
+.result strong {
+  font-size: 1.1em; color: var(--cor-primaria-hover);
+}
+[data-theme="dark"] .result strong { color: #61dafb; }
+
+/* ==========================================================
+ * === CARD DE REGRAS (TEXTO CORRIGIDO) =====================
+ * ========================================================== */
+.game-rules-card h2 {
+  font-size: 1.5em; margin-top: 0; margin-bottom: 20px;
+  color: var(--cor-texto); font-weight: 600; text-align: center;
+}
+.game-rules-card ul {
+  list-style: none; padding: 0; margin: 0;
+  font-size: 0.95em; line-height: 1.6;
+}
+.game-rules-card ul li {
+  margin-bottom: 8px; color: var(--cor-texto);
+  opacity: 0.9; position: relative; padding-left: 20px; 
+}
+.game-rules-card ul li::before {
+  content: '•'; position: absolute; left: 0;
+  color: var(--cor-primaria-hover); 
+  font-size: 1.2em; line-height: 1;
+}
+.game-rules-card p {
+  margin-top: 25px; font-size: 0.9em; font-style: italic;
+  color: var(--cor-texto); opacity: 0.7; text-align: center;
+}

@@ -1,0 +1,103 @@
+/* ========================================================== */
+/* === Modal.css (COMPLETO) ================================= */
+/* ========================================================== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6); /* Fundo semi-transparente escuro */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* Garante que fique acima de todo o conteúdo */
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+  /* Reutiliza o estilo 'card' do RouletteWheel.css */
+  min-width: 300px;
+  max-width: 500px;
+  text-align: center; /* Centraliza o texto dentro do modal */
+  padding: 30px; /* Mais padding para o modal */
+  animation: slideIn 0.3s ease-out;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--cor-borda); /* Separador */
+  padding-bottom: 15px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.5em;
+  color: var(--cor-texto);
+}
+
+.modal-close-button {
+  background: none;
+  border: none;
+  font-size: 2em;
+  color: var(--cor-texto);
+  cursor: pointer;
+  padding: 0 10px;
+  transition: color 0.2s;
+  /* Resetar estilos de botão */
+  width: auto;
+  margin-top: 0;
+  font-weight: normal;
+  line-height: 1; /* Para alinhar o 'x' */
+}
+
+.modal-close-button:hover {
+  color: var(--cor-primaria-hover);
+}
+
+.modal-body {
+  margin-bottom: 25px;
+  font-size: 1.1em;
+  color: var(--cor-texto);
+  opacity: 0.9;
+  line-height: 1.5;
+}
+
+.modal-footer {
+  text-align: center;
+}
+
+.modal-ok-button {
+  padding: 12px 30px;
+  background-color: var(--cor-fundo-botao-primario);
+  color: var(--cor-texto-botao-primario);
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  
+  /* Resetar estilos de botão */
+  width: auto;
+  margin-top: 0;
+}
+
+.modal-ok-button:hover {
+  background-color: var(--cor-primaria-hover);
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { transform: translateY(-50px) scale(0.9); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
